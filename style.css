@@ -1,0 +1,361 @@
+/* المتغيرات العامة للألوان والخطوط (ألوان هادئة واحترافية) */
+:root {
+    --primary-color: #9992d1;
+    /* بنفسجي هادئ - لون أساسي */
+    --secondary-color: #5c477f;
+    /* بنفسجي داكن - للعناوين */
+    --background-color: #f8f8fc;
+    /* رمادي مائل للبنفسجي فاتح جداً - خلفية الموقع */
+    --card-bg: #ffffff;
+    /* أبيض - خلفية البطاقات */
+    --text-main: #333333;
+    /* رمادي داكن - النص الأساسي */
+    --text-muted: #666666;
+    /* رمادي متوسط - للنصوص الثانوية */
+    --border-color: #e1e8ed;
+    /* لون الحدود */
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    /* ظل خفيف وناعم */
+    --transition: all 0.3s ease;
+    /* تأثير انتقال سلس */
+}
+
+/* إعادة تعيين المسافات الافتراضية */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* تنسيق الجسم الأساسي */
+body {
+    font-family: 'Tajawal', sans-serif;
+    /* خط عربي جميل واحترافي */
+    background-color: var(--background-color);
+    color: var(--text-main);
+    line-height: 1.7;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* لضمان بقاء الفوتر في الأسفل */
+}
+
+/* حاوية المحتوى لضبط العرض في المنتصف */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* تنسيق شريط التنقل (الهيدر) */
+header {
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    /* ليبقى شريط التنقل فوق المحتوى عند التمرير */
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    transition: var(--transition);
+    padding: 8px 15px;
+    border-radius: 6px;
+}
+
+/* تأثير التمرير (Hover) والصفحة النشطة */
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--primary-color);
+    background-color: rgba(153, 146, 209, 0.1);
+}
+
+/* التنسيقات العامة للبطاقات (Cards) */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 35px;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+/* تأثير عند تمرير الفأرة على البطاقة */
+.card:hover {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transform: translateY(-3px);
+}
+
+/* قسم المحتوى الرئيسي */
+main {
+    padding: 50px 0;
+    flex-grow: 1;
+    /* يجعل المحتوى يتمدد لدفع الفوتر للأسفل */
+}
+
+/* الترحيب (Hero Section) */
+.hero {
+    text-align: right;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f4f8 100%);
+    border-right: 5px solid var(--primary-color);
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.hero h2 {
+    font-size: 1.4rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.uni-logo {
+    width: 35px;
+    height: auto;
+    vertical-align: middle;
+    margin-right: 8px; /* مسافة بين الشعار والنص */
+    border-radius: 4px;
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0;
+}
+
+/* العناوين الفرعية */
+h3 {
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+/* خط تزييني تحت العناوين */
+h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 50px;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 3px;
+}
+
+/* شبكة لتقسيم المحتوى (Grid) */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+/* تنسيق القوائم */
+ul {
+    padding-right: 25px;
+}
+
+li {
+    margin-bottom: 12px;
+    color: var(--text-main);
+}
+
+/* قسم التواصل */
+.contact-section {
+    text-align: center;
+}
+
+.contact-section h3::after {
+    right: 50%;
+    transform: translateX(50%);
+    /* توسيط الخط التزييني */
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.contact-info p {
+    font-size: 1.1rem;
+}
+
+.contact-info a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.contact-info a:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+/* ----- تنسيقات صفحة الأعمال (Projects Page) ----- */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-title {
+    font-size: 2.2rem;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.page-subtitle {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* شبكة المشاريع (3 أعمدة في الشاشات الكبيرة) */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+}
+
+.project-card h3 {
+    margin-bottom: 15px;
+}
+
+.project-desc {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+    flex-grow: 1;
+    /* لجعل البطاقات بنفس الطول تقريباً */
+}
+
+.skills-container strong {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-tag {
+    background-color: rgba(153, 146, 209, 0.15);
+    color: var(--secondary-color);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid rgba(153, 146, 209, 0.3);
+}
+
+/* أزرار المشاريع */
+.project-actions {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+    color: white;
+}
+
+/* تذييل الصفحة (Footer) */
+footer {
+    text-align: center;
+    padding: 25px 0;
+    background-color: var(--card-bg);
+    color: var(--text-muted);
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+}
+
+/* التجاوب مع شاشات الجوال والأجهزة اللوحية (Responsive Design) */
+@media (max-width: 768px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+        /* عمود واحد في الشاشات الصغيرة */
+    }
+
+    .contact-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero h2 {
+        font-size: 1.2rem;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        /* عمود واحد للمشاريع في الجوال */
+    }
+}
